@@ -1,0 +1,20 @@
+- name: Common Setup
+  hosts: all
+  become: yes
+  become_method: sudo
+  roles:
+    - common
+
+- name: Setup Web Servers
+  hosts: web
+  become: yes
+  become_method: sudo
+  roles:
+    - web_nginx
+
+- name: Setup Proxy Server
+  hosts: proxy
+  become: yes
+  become_method: sudo
+  roles:
+    - proxy_nginx
